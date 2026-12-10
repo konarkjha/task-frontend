@@ -13,6 +13,7 @@ import {
 import { ToastrService } from "ngx-toastr";
 import { NgxSpinnerService } from "ngx-spinner";
 @Component({
+  standalone: false,
   selector: "login",
   templateUrl: "login.component.html",
   styleUrls: ["login.component.scss", "../app.component.scss"]

@@ -4,6 +4,7 @@ import { LoginComponent } from "./login/login.component";
 import { SESSION_STORAGE } from "./app.constant";
 
 @Component({
+  standalone: false,
   selector: "app-root",
   templateUrl: "./app.component.html",
   styleUrls: ["./app.component.scss"]

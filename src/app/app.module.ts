@@ -1,6 +1,5 @@
 import { BrowserModule } from "@angular/platform-browser";
 import { NgModule } from "@angular/core";
-import { HttpModule } from "@angular/http";
 import { FormsModule, ReactiveFormsModule } from "@angular/forms";
 import { NgxSpinnerModule } from "ngx-spinner";
 import { ToastrModule } from "ngx-toastr";
@@ -42,12 +41,11 @@ import { UsersComponent } from "./users/users.component";
     BrowserModule,
     BrowserAnimationsModule,
     AppRoutingModule,
-    HttpModule,
+    HttpClientModule,
     FormsModule,
     ReactiveFormsModule,
     NgxSpinnerModule,
     InfiniteScrollModule,
-    HttpClientModule,
 
     ToastrModule.forRoot({
       positionClass: "toast-top-full-width",

@@ -13,6 +13,7 @@ import { FormGroup, FormControl, Validators } from "@angular/forms";
 declare var $: any;
 
 @Component({
+  standalone: false,
   selector: "app-user-form",
   templateUrl: "./user-form.component.html",
   styleUrls: ["./user-form.component.scss"]
@@ -62,26 +63,26 @@ export class UserFormComponent implements OnInit {
     });
     this.registrationForm = new FormGroup({
       userNames: new FormControl(
-        { value: "" },
+        { value: "", disabled: false },
         Validators.compose([Validators.required, Validators.minLength(3)])
       ),
 
       userEmail: new FormControl(
-        { value: "" },
+        { value: "", disabled: false },
         Validators.compose([
           Validators.required,
           Validators.pattern("^[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+.[a-zA-Z0-9-.]+$")
         ])
       ),
       userMobile: new FormControl(
-        { value: "" },
+        { value: "", disabled: false },
         Validators.compose([
           Validators.required,
           Validators.pattern("^[6-9][0-9]*$"),
           Validators.minLength(10)
         ])
       ),
-      userType: new FormControl({ value: "" }, Validators.required)
+      userType: new FormControl({ value: "", disabled: false }, Validators.required)
     });
   }
   get Name() {

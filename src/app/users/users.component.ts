@@ -13,12 +13,12 @@ import {
 } from "../app.constant";
 import { ToastrService } from "ngx-toastr";
 import { BaseService } from "../services/base.service";
-import { format } from "util";
 import { debounceTime, distinctUntilChanged, switchMap } from "rxjs/operators";
 import { Subscription, BehaviorSubject } from "rxjs";
 declare var $: any;
 
 @Component({
+  standalone: false,
   selector: "app-users",
   templateUrl: "./users.component.html",
   styleUrls: ["./users.component.scss"]
@@ -56,7 +56,7 @@ export class UsersComponent implements OnInit {
   seletedFiles: File = null;
   image: any;
   searchSubscription: Subscription;
-  activeSearch = new BehaviorSubject(this.searchText);
+  activeSearch = new BehaviorSubject<any>(undefined);
   stopApiCalls = false;
   constructor(
     private api: ApiService,
@@ -84,11 +84,11 @@ export class UsersComponent implements OnInit {
     );
     this.registrationForm = new FormGroup({
       userNames: new FormControl(
-        { value: "" },
+        { value: "", disabled: false },
         Validators.compose([Validators.required, Validators.minLength(3)])
       ),
       userPassword: new FormControl(
-        { value: "" },
+        { value: "", disabled: false },
         Validators.compose([
           Validators.required,
           Validators.minLength(6),
@@ -98,7 +98,7 @@ export class UsersComponent implements OnInit {
         ])
       ),
       userMobile: new FormControl(
-        { value: "" },
+        { value: "", disabled: false },
         Validators.compose([
           Validators.required,
           Validators.pattern("^[6-9][0-9]*$"),
@@ -106,7 +106,7 @@ export class UsersComponent implements OnInit {
         ])
       ),
       userEmail: new FormControl(
-        { value: "" },
+        { value: "", disabled: false },
         Validators.compose([
           Validators.required,
           Validators.pattern("^[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+.[a-zA-Z0-9-.]+$")
@@ -114,7 +114,7 @@ export class UsersComponent implements OnInit {
       ),
 
       showMoreControls: new FormControl(),
-      userType: new FormControl({ value: "" }, Validators.required)
+      userType: new FormControl({ value: "", disabled: false }, Validators.required)
     });
   }
 

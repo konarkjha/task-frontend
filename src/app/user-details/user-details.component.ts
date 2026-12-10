@@ -5,6 +5,7 @@ import { NgxSpinnerService } from "ngx-spinner";
 import { STATUS_CODES, SPINNER_CONFIGS, MESSAGES } from "../app.constant";
 
 @Component({
+  standalone: false,
   selector: "user-details",
   templateUrl: "user-details.component.html",
   styleUrls: ["user-details.component.scss"]
