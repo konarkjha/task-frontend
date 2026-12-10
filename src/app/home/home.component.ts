@@ -5,6 +5,7 @@ import { ApiService } from "../services/api.service";
 import { STATUS_CODES, SPINNER_CONFIGS } from "../app.constant";
 
 @Component({
+  standalone: false,
   selector: "home",
   templateUrl: "home.component.html",
   styleUrls: ["home.component.scss"]
